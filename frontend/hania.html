@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Red Bridal Lehenga</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#fff1f1,#ffe5e5,#fff7f7);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+    }
+
+    .product-container{
+      width:100%;
+      max-width:1200px;
+      background:#fff;
+      border-radius:25px;
+      overflow:hidden;
+      display:flex;
+      flex-wrap:wrap;
+      box-shadow:0 12px 35px rgba(0,0,0,0.15);
+    }
+
+    /* MEDIA SECTION */
+
+    .image-section{
+      flex:1;
+      min-width:320px;
+      background:#fff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:25px;
+      position:relative;
+    }
+
+    .slider{
+      position:relative;
+      width:100%;
+      max-width:430px;
+      height:650px;
+      border-radius:25px;
+      overflow:hidden;
+    }
+
+    .slide{
+      position:absolute;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      display:none;
+    }
+
+    .slide.active{
+      display:block;
+    }
+
+    .slide img,
+    .slide video{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:25px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.35);
+      display:block;
+    }
+
+    /* SLIDER BUTTONS */
+
+    .slider-btn{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background:rgba(255,255,255,0.9);
+      border:none;
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      cursor:pointer;
+      font-size:22px;
+      font-weight:bold;
+      transition:0.3s;
+      z-index:10;
+    }
+
+    .slider-btn:hover{
+      background:#fff;
+    }
+
+    .prev{
+      left:-15px;
+    }
+
+    .next{
+      right:-15px;
+    }
+
+    /* DETAILS SECTION */
+
+    .details-section{
+      flex:1;
+      min-width:320px;
+      padding:55px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .category{
+      color:#c1121f;
+      font-size:14px;
+      font-weight:bold;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:12px;
+    }
+
+    .product-title{
+      font-size:48px;
+      color:#d62828;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
+
+    .price{
+      font-size:34px;
+      color:#7a0000;
+      font-weight:bold;
+      margin-bottom:25px;
+    }
+
+    .description{
+      color:#555;
+      line-height:1.9;
+      font-size:16px;
+      margin-bottom:30px;
+    }
+
+    .features{
+      margin-bottom:35px;
+      padding-left:20px;
+    }
+
+    .features li{
+      margin-bottom:12px;
+      color:#444;
+      font-size:15px;
+    }
+
+    /* ACTION AREA */
+
+    .action-area{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .quantity-box{
+      display:flex;
+      align-items:center;
+      border:1px solid #ddd;
+      border-radius:12px;
+      overflow:hidden;
+    }
+
+    .quantity-box button{
+      width:42px;
+      height:42px;
+      border:none;
+      background:#f4f4f4;
+      cursor:pointer;
+      font-size:20px;
+      transition:0.3s;
+    }
+
+    .quantity-box button:hover{
+      background:#b30000;
+      color:white;
+    }
+
+    .quantity-box input{
+      width:55px;
+      text-align:center;
+      border:none;
+      outline:none;
+      font-size:18px;
+      font-weight:bold;
+    }
+
+    .cart-btn{
+      background:linear-gradient(to right,#7a0000,#b30000,#d62828);
+      color:white;
+      border:none;
+      padding:15px 35px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:bold;
+      letter-spacing:1px;
+      transition:0.3s;
+    }
+
+    .cart-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 20px rgba(179,0,0,0.3);
+    }
+
+    @media(max-width:900px){
+
+      .product-container{
+        flex-direction:column;
+      }
+
+      .details-section{
+        padding:35px;
+      }
+
+      .product-title{
+        font-size:36px;
+      }
+
+      .slider{
+        height:500px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="product-container">
+
+    <!-- IMAGE / VIDEO SECTION -->
+
+    <div class="image-section">
+
+      <div class="slider">
+
+        <!-- IMAGE -->
+
+        <div class="slide active">
+          <img src="images/bridal1.jpg" alt="Red Bridal Lehenga">
+        </div>
+
+        <!-- VIDEO -->
+
+        <div class="slide">
+          <video controls muted>
+            <source src="images/hania.mp4" type="video/mp4">
+            Your browser does not support video.
+          </video>
+        </div>
+
+        <!-- BUTTONS -->
+
+        <button class="slider-btn prev" onclick="prevSlide()">❮</button>
+
+        <button class="slider-btn next" onclick="nextSlide()">❯</button>
+
+      </div>
+
+    </div>
+
+    <!-- DETAILS SECTION -->
+
+    <div class="details-section">
+
+      <div class="category">Bridal Collection</div>
+
+      <h1 class="product-title">
+        Red Bridal Lehenga
+      </h1>
+
+      <div class="price">
+        PKR 125,000
+      </div>
+
+      <p class="description">
+        A luxurious red bridal lehenga featuring premium hand embroidery,
+        elegant traditional artwork, royal detailing, and high-quality bridal fabric.
+        Perfect for brides who want a timeless royal wedding look.
+      </p>
+
+      <ul class="features">
+        <li>✔ Premium Hand Embroidery</li>
+        <li>✔ Luxury Bridal Fabric</li>
+        <li>✔ Elegant Traditional Design</li>
+        <li>✔ Custom Sizes Available</li>
+      </ul>
+
+      <!-- ACTION AREA -->
+
+      <div class="action-area">
+
+        <div class="quantity-box">
+
+          <button onclick="decreaseQty()">-</button>
+
+          <input type="text" id="qty" value="1" readonly>
+
+          <button onclick="increaseQty()">+</button>
+
+        </div>
+
+        <button class="cart-btn" onclick="addToCart()">
+          Add To Cart
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    /* SLIDER */
+
+    let currentSlide = 0;
+
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(index){
+
+      slides.forEach(slide => {
+        slide.classList.remove("active");
+      });
+
+      slides[index].classList.add("active");
+    }
+
+    function nextSlide(){
+
+      currentSlide++;
+
+      if(currentSlide >= slides.length){
+        currentSlide = 0;
+      }
+
+      showSlide(currentSlide);
+    }
+
+    function prevSlide(){
+
+      currentSlide--;
+
+      if(currentSlide < 0){
+        currentSlide = slides.length - 1;
+      }
+
+      showSlide(currentSlide);
+    }
+
+    /* QUANTITY */
+
+    function increaseQty(){
+
+      let qty = document.getElementById("qty");
+
+      qty.value = parseInt(qty.value) + 1;
+    }
+
+    function decreaseQty(){
+
+      let qty = document.getElementById("qty");
+
+      if(parseInt(qty.value) > 1){
+
+        qty.value = parseInt(qty.value) - 1;
+      }
+    }
+
+    /* ADD TO CART SYSTEM */
+
+    function addToCart(){
+
+      let quantity = parseInt(document.getElementById("qty").value);
+
+      const product = {
+
+        name: "Red Bridal Lehenga",
+
+        price: 125000,
+
+        image: "images/bridal1.jpg",
+
+        quantity: quantity
+
+      };
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      const existingProduct = cart.find(item => item.name === product.name);
+
+      if(existingProduct){
+
+        existingProduct.quantity += quantity;
+
+      }else{
+
+        cart.push(product);
+
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      window.location.href = "cart.html";
+
+    }
+
+  </script>
+
+</body>
+</html>

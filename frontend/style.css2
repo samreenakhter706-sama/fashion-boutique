@@ -1,0 +1,42 @@
+/* ============================= */
+/* RED BRIDAL DETAIL PAGE STYLE */
+/* ============================= */
+
+.product-detail{
+    display:flex;
+    gap:50px;
+    padding:50px;
+    background:black;
+    color:white;
+    align-items:flex-start;
+}
+
+/* LEFT SIDE IMAGES */
+.images{
+    width:50%;
+}
+
+/* IMAGE SCROLL AREA */
+.image-scroll{
+    display:flex;
+    overflow-x:auto;
+    gap:20px;
+    padding:10px;
+    white-space:nowrap;
+    scroll-behavior:smooth;
+}
+
+/* EACH IMAGE */
+.image-scroll img{
+    width:250px;      /* width kam ki */
+    height:350px;     /* fixed height */
+    object-fit:cover; /* image crop hogi stretch nahi */
+    border-radius:15px;
+    flex:0 0 auto;    /* important */
+    border:2px solid #fff;
+}
+
+/* scrollbar hide */
+.image-scroll::-webkit-scrollbar{
+    display:none;
+}

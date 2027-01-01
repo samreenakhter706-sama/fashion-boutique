@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Traditional Red Bridal</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg,#fff1f1,#ffe5e5,#fff7f7);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+    }
+
+    .product-container{
+      width:100%;
+      max-width:1200px;
+      background:#fff;
+      border-radius:25px;
+      overflow:hidden;
+      display:flex;
+      flex-wrap:wrap;
+      box-shadow:0 12px 35px rgba(0,0,0,0.15);
+    }
+
+    /* IMAGE SECTION */
+
+    .image-section{
+      flex:1;
+      min-width:320px;
+      background:linear-gradient(to bottom right,#faf8f9,#f8f7f7,#f8f5f6);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+      position:relative;
+    }
+
+    .image-section::before{
+      content:"";
+      position:absolute;
+      width:300px;
+      height:300px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.08);
+      top:20px;
+      left:20px;
+    }
+
+    .image-section img{
+      width:100%;
+      max-width:430px;
+      border-radius:20px;
+      position:relative;
+      z-index:2;
+      box-shadow:0 12px 28px rgba(0,0,0,0.35);
+      transition:0.4s;
+    }
+
+    .image-section img:hover{
+      transform:scale(1.03);
+    }
+
+    /* DETAILS SECTION */
+
+    .details-section{
+      flex:1;
+      min-width:320px;
+      padding:55px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .category{
+      color:#e65555;
+      font-size:14px;
+      font-weight:bold;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:12px;
+    }
+
+    .product-title{
+      font-size:42px;
+      color:#f39d9d;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
+
+    .price{
+      font-size:34px;
+      color:#c1121f;
+      font-weight:bold;
+      margin-bottom:25px;
+    }
+
+    .description{
+      color:#555;
+      line-height:1.9;
+      font-size:16px;
+      margin-bottom:30px;
+    }
+
+    .features{
+      margin-bottom:35px;
+    }
+
+    .features li{
+      margin-bottom:12px;
+      color:#444;
+      font-size:15px;
+    }
+
+    /* ACTION SECTION */
+
+    .action-area{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .quantity-box{
+      display:flex;
+      align-items:center;
+      border:1px solid #ddd;
+      border-radius:12px;
+      overflow:hidden;
+    }
+
+    .quantity-box button{
+      width:42px;
+      height:42px;
+      border:none;
+      background:#f4f4f4;
+      cursor:pointer;
+      font-size:20px;
+      transition:0.3s;
+    }
+
+    .quantity-box button:hover{
+      background:#b30000;
+      color:white;
+    }
+
+    .quantity-box input{
+      width:55px;
+      text-align:center;
+      border:none;
+      outline:none;
+      font-size:18px;
+      font-weight:bold;
+    }
+
+    .cart-btn{
+      background:linear-gradient(to right,#7a0000,#b30000,#d62828);
+      color:white;
+      border:none;
+      padding:15px 35px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:bold;
+      letter-spacing:1px;
+      transition:0.3s;
+    }
+
+    .cart-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 20px rgba(179,0,0,0.3);
+    }
+
+    .message{
+      margin-top:25px;
+      color:green;
+      font-weight:bold;
+      display:none;
+    }
+
+    @media(max-width:900px){
+
+      .product-container{
+        flex-direction:column;
+      }
+
+      .details-section{
+        padding:35px;
+      }
+
+      .product-title{
+        font-size:34px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="product-container">
+
+    <!-- IMAGE SECTION -->
+
+    <div class="image-section">
+
+      <!-- ADD YOUR IMAGE HERE -->
+      <img src="images/mehndi1.jpg" alt="Traditional pink Bridal">
+
+    </div>
+
+    <!-- DETAILS SECTION -->
+
+    <div class="details-section">
+
+      <div class="category">mehndi collection</div>
+
+      <h1 class="product-title">
+        purple mehndi lehnga
+      </h1>
+
+      <div class="price">
+        PKR 45,000
+      </div>
+
+      <p class="description">
+        A stunning traditional mehndi outfit featuring classic embroidery,
+        royal handcrafted details, and luxurious fabric. Perfectly designed
+        for brides who want a timeless cultural mehndi appearance with grace
+        and elegance.
+      </p>
+
+      <ul class="features">
+        <li>✔ Traditional Hand Embroidery</li>
+        <li>✔ Premium Quality Fabric</li>
+        <li>✔ Elegant Bridal Dupatta Included</li>
+        <li>✔ Available in Custom Sizes</li>
+      </ul>
+
+      <!-- ACTION AREA -->
+
+      <div class="action-area">
+
+        <div class="quantity-box">
+          <button onclick="decreaseQty()">-</button>
+
+          <input type="text" id="qty" value="1" readonly>
+
+          <button onclick="increaseQty()">+</button>
+        </div>
+
+        <button class="cart-btn" onclick="addToCart()">
+          Add To Cart
+        </button>
+
+      </div>
+
+      <div class="message" id="message">
+        Product added to cart successfully!
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function increaseQty(){
+
+      let qty = document.getElementById("qty");
+
+      qty.value = parseInt(qty.value) + 1;
+    }
+
+    function decreaseQty(){
+
+      let qty = document.getElementById("qty");
+
+      if(parseInt(qty.value) > 1){
+
+        qty.value = parseInt(qty.value) - 1;
+      }
+    }
+
+     /* ADD TO CART SYSTEM */
+
+    function addToCart(){
+
+      let quantity = parseInt(document.getElementById("qty").value);
+
+      const product = {
+
+        name: "purple Mehndi Lehenga",
+
+        price: 45000,
+
+        image: "images/mehndi1.jpg",
+
+        quantity: quantity
+
+      };
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      const existingProduct = cart.find(item => item.name === product.name);
+
+      if(existingProduct){
+
+        existingProduct.quantity += quantity;
+
+      }else{
+
+        cart.push(product);
+
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      window.location.href = "cart.html";
+
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout</title>
+
+<style>
+
+body{
+  font-family:Arial;
+  background:#fff5f5;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.checkout-box{
+  background:white;
+  padding:40px;
+  border-radius:20px;
+  width:400px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+  text-align:center;
+  margin-bottom:30px;
+  color:#b30000;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  margin-bottom:20px;
+  border:1px solid #ccc;
+  border-radius:10px;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  background:#b30000;
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-size:17px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#8f0000;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="checkout-box">
+
+  <h1>Checkout</h1>
+
+  <input type="text" placeholder="Full Name">
+
+  <input type="email" placeholder="Email">
+
+  <input type="text" placeholder="Address">
+
+  <input type="text" placeholder="Phone Number">
+
+  <button onclick="placeOrder()">
+    Place Order
+  </button>
+
+</div>
+
+<script>
+
+function placeOrder(){
+
+  alert("Order Placed Successfully!");
+
+  localStorage.removeItem("cart");
+
+  window.location.href = "index.html";
+
+}
+
+</script>
+
+</body>
+</html>

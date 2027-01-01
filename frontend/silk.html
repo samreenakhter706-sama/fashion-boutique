@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Formal Collection Slider</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#f4f6f9,#edf2f7,#ffffff);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+    }
+
+    .product-container{
+      width:100%;
+      max-width:1200px;
+      background:#fff;
+      border-radius:25px;
+      overflow:hidden;
+      display:flex;
+      flex-wrap:wrap;
+      box-shadow:0 12px 35px rgba(0,0,0,0.15);
+    }
+
+    /* LEFT IMAGE SLIDER */
+
+    .image-section{
+      flex:1;
+      min-width:320px;
+      background:linear-gradient(to bottom right,#9e565c,#3a031e,#4b6584);
+      padding:40px;
+      position:relative;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .slider{
+      position:relative;
+      width:100%;
+      max-width:420px;
+    }
+
+    .slider img{
+      width:100%;
+      border-radius:20px;
+      display:none;
+      box-shadow:0 12px 30px rgba(0,0,0,0.35);
+      transition:0.4s;
+    }
+
+    .slider img.active{
+      display:block;
+    }
+
+    /* BUTTONS */
+
+    .slider-btn{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background:rgba(255,255,255,0.8);
+      border:none;
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      cursor:pointer;
+      font-size:20px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .slider-btn:hover{
+      background:#fff;
+    }
+
+    .prev{
+      left:-15px;
+    }
+
+    .next{
+      right:-15px;
+    }
+
+    /* DETAILS SECTION */
+
+    .details-section{
+      flex:1;
+      min-width:320px;
+      padding:55px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .category{
+      color:#34495e;
+      font-size:14px;
+      font-weight:bold;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      margin-bottom:12px;
+    }
+
+    .product-title{
+      font-size:42px;
+      color:#1f2d3d;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
+
+    .price{
+      font-size:34px;
+      color:#2c3e50;
+      font-weight:bold;
+      margin-bottom:25px;
+    }
+
+    .description{
+      color:#555;
+      line-height:1.9;
+      font-size:16px;
+      margin-bottom:30px;
+    }
+
+    .features{
+      margin-bottom:35px;
+    }
+
+    .features li{
+      margin-bottom:12px;
+      color:#444;
+      font-size:15px;
+    }
+
+    /* ACTION AREA */
+
+    .action-area{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .quantity-box{
+      display:flex;
+      align-items:center;
+      border:1px solid #ddd;
+      border-radius:12px;
+      overflow:hidden;
+    }
+
+    .quantity-box button{
+      width:42px;
+      height:42px;
+      border:none;
+      background:#f3f3f3;
+      cursor:pointer;
+      font-size:20px;
+      transition:0.3s;
+    }
+
+    .quantity-box button:hover{
+      background:#34495e;
+      color:white;
+    }
+
+    .quantity-box input{
+      width:55px;
+      text-align:center;
+      border:none;
+      outline:none;
+      font-size:18px;
+      font-weight:bold;
+    }
+
+    .cart-btn{
+      background:linear-gradient(to right,#2c3e50,#34495e,#4b6584);
+      color:white;
+      border:none;
+      padding:15px 35px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:bold;
+      letter-spacing:1px;
+      transition:0.3s;
+    }
+
+    .cart-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 20px rgba(44,62,80,0.3);
+    }
+
+    .message{
+      margin-top:25px;
+      color:green;
+      font-weight:bold;
+      display:none;
+    }
+
+    @media(max-width:900px){
+
+      .product-container{
+        flex-direction:column;
+      }
+
+      .details-section{
+        padding:35px;
+      }
+
+      .product-title{
+        font-size:34px;
+      }
+
+      .prev{
+        left:5px;
+      }
+
+      .next{
+        right:5px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="product-container">
+
+    <!-- IMAGE SLIDER -->
+
+    <div class="image-section">
+
+      <div class="slider">
+
+        <!-- ADD YOUR 2 IMAGES HERE -->
+
+        <img src="images/formal3.jpg" class="slide active" alt="Formal Dress 1">
+        <img src="images/silk.jpg" class="slide" alt="Formal Dress 2">
+
+        <button class="slider-btn prev" onclick="prevSlide()">❮</button>
+        <button class="slider-btn next" onclick="nextSlide()">❯</button>
+
+      </div>
+
+    </div>
+
+    <!-- DETAILS SECTION -->
+
+    <div class="details-section">
+
+      <div class="category">Luxury Formal Wear</div>
+
+      <h1 class="product-title">
+        Burgundy silk short shirt
+      </h1>
+
+      <div class="price">
+        PKR 6,900
+      </div>
+
+      <p class="description">
+        Discover our burgundy silk short shirt featuring elegant embroidery,
+        luxurious fabrics, and graceful designs. Perfect for parties,
+        festive events, dinners, and special occasions.
+      </p>
+
+      <ul class="features">
+        <li>✔ Premium Soft Fabric</li>
+        <li>✔ Modern Elegant Design</li>
+        <li>✔ Stylish Comfortable Fit</li>
+        <li>✔ Available in All Sizes</li>
+      </ul>
+
+      <!-- ACTION AREA -->
+
+      <div class="action-area">
+
+        <div class="quantity-box">
+
+          <button onclick="decreaseQty()">-</button>
+
+          <input type="text" id="qty" value="1" readonly>
+
+          <button onclick="increaseQty()">+</button>
+
+        </div>
+
+        <button class="cart-btn" onclick="addToCart()">
+          Add To Cart
+        </button>
+
+      </div>
+
+      <div class="message" id="message">
+        Product added to cart successfully!
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    /* IMAGE SLIDER */
+
+    let currentSlide = 0;
+
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(index){
+
+      slides.forEach(slide => {
+        slide.classList.remove("active");
+      });
+
+      slides[index].classList.add("active");
+    }
+
+    function nextSlide(){
+
+      currentSlide++;
+
+      if(currentSlide >= slides.length){
+        currentSlide = 0;
+      }
+
+      showSlide(currentSlide);
+    }
+
+    function prevSlide(){
+
+      currentSlide--;
+
+      if(currentSlide < 0){
+        currentSlide = slides.length - 1;
+      }
+
+      showSlide(currentSlide);
+    }
+
+    /* QUANTITY */
+
+    function increaseQty(){
+
+      let qty = document.getElementById("qty");
+
+      qty.value = parseInt(qty.value) + 1;
+    }
+
+    function decreaseQty(){
+
+      let qty = document.getElementById("qty");
+
+      if(parseInt(qty.value) > 1){
+
+        qty.value = parseInt(qty.value) - 1;
+      }
+    }
+
+     /* ADD TO CART SYSTEM */
+
+    function addToCart(){
+
+      let quantity = parseInt(document.getElementById("qty").value);
+
+      const product = {
+
+        name: "burgundy silk short shirt",
+
+        price: 6900,
+
+        image: "images/formal3.jpg",
+
+        quantity: quantity
+
+      };
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      const existingProduct = cart.find(item => item.name === product.name);
+
+      if(existingProduct){
+
+        existingProduct.quantity += quantity;
+
+      }else{
+
+        cart.push(product);
+
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      window.location.href = "cart.html";
+
+    }
+
+  </script>
+
+</body>
+</html>
